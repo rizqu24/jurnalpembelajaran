@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Pembelajaran SDN 3 Sukahurip</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #4CAF50; /* Green */
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            justify-content: center; /* Center header content */
+            text-align: center; /* Center text within header */
+        }
+
+        .school-logo {
+            width: 80px; /* Adjust size as needed */
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: #fff;
+            padding: 5px;
+        }
+
+        .school-info h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .school-info p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px 0;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        /* Minimalist Login Card */
+        #loginSection.card {
+            max-width: 450px; /* Make it more minimalist */
+            margin: 40px auto; /* Center it with more top/bottom margin */
+            padding: 30px; /* Keep similar padding for content inside */
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.7em;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="date"],
+        .form-group input[type="number"],
+        .form-group input[type="url"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px; /* Slightly smaller padding for a more compact look */
+            border: 1px solid #ddd;
+            border-radius: 5px; /* Slightly less rounded corners */
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* Jurnal Form Specific Grid Layout for elegance */
+        #jurnalForm, #userForm {
+            display: grid;
+            grid-template-columns: 1fr; /* Default to single column on small screens */
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            #jurnalForm {
+                grid-template-columns: repeat(2, 1fr); /* Two columns on larger screens */
+            }
+
+            /* Elements that should span two columns for better readability */
+            #jurnalForm .form-group:has(#tujuanPembelajaran),
+            #jurnalForm .form-group:has(#materi),
+            #jurnalForm .form-group:has(#linkModul),
+            #jurnalForm .form-group:has(#refleksiGuru),
+            #jurnalForm button[type="submit"] {
+                grid-column: 1 / -1; /* Span all columns */
+            }
+
+            #userForm {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        .button.primary {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+
+        .button.primary:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .button.secondary {
+            background-color: #f44336; /* Red */
+            color: white;
+            margin-left: 10px;
+        }
+
+        .button.secondary:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .button.tertiary {
+            background-color: #2196F3; /* Blue */
+            color: white;
+        }
+
+        .button.tertiary:hover {
+            background-color: #1976D2;
+        }
+
+        .button.delete {
+            background-color: #f44336; /* Red */
+            color: white;
+            margin-left: 5px;
+            padding: 8px 15px;
+        }
+
+        .button.delete:hover {
+            background-color: #d32f2f;
+        }
+
+        .button.detail {
+            background-color: #FFC107; /* Amber */
+            color: #333;
+            padding: 8px 15px;
+        }
+
+        .button.detail:hover {
+            background-color: #FFA000;
+        }
+
+        .button.edit {
+            background-color: #2196F3; /* Blue */
+            color: white;
+            margin-left: 5px;
+            padding: 8px 15px;
+        }
+        .button.edit:hover {
+            background-color: #1976D2;
+        }
+
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px; /* Added margin for separation */
+        }
+
+        .user-info p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        .dashboard-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: flex-start;
+        }
+        .dashboard-menu .button {
+            flex-grow: 1; /* Allow buttons to grow and fill space */
+            max-width: 200px; /* Limit max width for larger screens */
+            padding: 10px 15px; /* Adjust padding */
+            font-size: 0.9em;
+        }
+
+
+        /* Table Styling */
+        .table-section {
+            margin-top: 30px;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .filter-controls label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .filter-controls input[type="date"] {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        .table-responsive {
+            overflow-x: auto; /* Enable horizontal scrolling on small screens */
+        }
+
+        #jurnalTable, #userTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        #jurnalTable th,
+        #jurnalTable td,
+        #userTable th,
+        #userTable td {
+            border: 1px solid #eee;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        #jurnalTable th,
+        #userTable th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+            color: #444;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        #jurnalTable tbody tr:nth-child(even),
+        #userTable tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        #jurnalTable tbody tr:hover,
+        #userTable tbody tr:hover {
+            background-color: #eef;
+        }
+
+        /* Hidden Utility Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 1000;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1001; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; /* 15% from the top and centered */
+            padding: 30px;
+            border: 1px solid #888;
+            width: 90%; /* Could be more or less, depending on screen size */
+            max-width: 700px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            margin-bottom: 10px;
+        }
+
+        .modal-content strong {
+            color: #4CAF50;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #4CAF50;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .school-info h1 {
+                font-size: 1.5em;
+            }
+
+            .school-logo {
+                margin-bottom: 10px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea,
+            .button {
+                font-size: 0.9em;
+                padding: 10px 15px;
+            }
+
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-controls input[type="date"],
+            .filter-controls button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+            .dashboard-menu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dashboard-menu .button {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-info p {
+                font-size: 0.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+            .form-group label {
+                font-size: 0.9em;
+            }
+            .button {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .social-icons a {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Memuat...</p>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <img src="https://iili.io/FHQ3IQ1.png" alt="Logo SDN 3 Sukahurip" class="school-logo">
+            <div class="school-info">
+                <h1>Jurnal Pembelajaran SDN 3 Sukahurip</h1>
+                <p>Dsn Cidangiang RT 01 RW 08 Desa Sukahurip Kec. Cihaurbeuti Kab. Ciamis</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="loginSection" class="card">
+            <h2>Login Jurnal Guru</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Nama Pengguna:</label>
+                    <select id="username" required>
+                        <option value="">Pilih Nama Anda</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="password">Kata Sandi:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="button primary">Login</button>
+            </form>
+        </section>
+
+        <section id="dashboardSection" class="hidden">
+            <div class="user-info card">
+                <p>Selamat Datang, <strong id="loggedInUserName"></strong>!</p>
+                <p>Kelas: <strong id="loggedInUserKelas"></strong></p>
+                <p>Jabatan: <strong id="loggedInUserType"></strong></p>
+                <div class="dashboard-menu">
+                    <button id="showJurnalButton" class="button tertiary">Jurnal Pembelajaran</button>
+                    <button id="showAdminButton" class="button tertiary hidden">Manajemen Pengguna</button>
+                    <button id="logoutButton" class="button secondary">Logout</button>
+                </div>
+            </div>
+
+            <!-- Jurnal Section -->
+            <section id="jurnalContent" class="hidden">
+                <section id="jurnalFormSection" class="card">
+                    <h2>Isi Jurnal Pembelajaran Harian</h2>
+                    <form id="jurnalForm">
+                        <div class="form-group">
+                            <label for="tanggal">Tanggal:</label>
+                            <input type="date" id="tanggal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mataPelajaran">Mata Pelajaran:</label>
+                            <select id="mataPelajaran" required>
+                                <option value="">Pilih Mata Pelajaran</option>
+                                <option value="Pendidikan Agama Islam dan Budi Pekerti">Pendidikan Agama Islam dan Budi Pekerti</option>
+                                <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="IPAS">IPAS (Ilmu Pengetahuan Alam dan Sosial)</option>
+                                <option value="Seni Budaya">Seni Budaya</option>
+                                <option value="Pendidikan Jasmani, Olahraga, dan Kesehatan">Pendidikan Jasmani, Olahraga, dan Kesehatan</option>
+                                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                <option value="Muatan Lokal">Muatan Lokal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas:</label>
+                            <select id="kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jamPelajaran">Jam Pelajaran Ke:</label>
+                            <input type="text" id="jamPelajaran" placeholder="Contoh: 1-2 atau 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tujuanPembelajaran">Tujuan Pembelajaran:</label>
+                            <textarea id="tujuanPembelajaran" rows="3" placeholder="Tuliskan tujuan pembelajaran hari ini..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="materi">Materi:</label>
+                            <textarea id="materi" rows="3" placeholder="Tuliskan materi yang disampaikan..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="linkModul">Link Modul Ajar (Opsional):</label>
+                            <input type="url" id="linkModul" placeholder="Contoh: https://drive.google.com/link-modul-ajar">
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaHadir">Siswa Hadir:</label>
+                            <input type="number" id="siswaHadir" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaTidakHadir">Siswa Tidak Hadir:</label>
+                            <input type="number" id="siswaTidakHadir" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="keefektifanSiswa">Keefektifan Siswa:</label>
+                            <select id="keefektifanSiswa" required>
+                                <option value="">Pilih Tingkat Keefektifan</option>
+                                <option value="Sangat Efektif">Sangat Efektif</option>
+                                <option value="Efektif">Efektif</option>
+                                <option value="Cukup Efektif">Cukup Efektif</option>
+                                <option value="Kurang Efektif">Kurang Efektif</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="refleksiGuru">Refleksi Guru:</label>
+                            <textarea id="refleksiGuru" rows="4" placeholder="Tuliskan refleksi Anda tentang pembelajaran hari ini..." required></textarea>
+                        </div>
+                        <button type="submit" class="button primary">Simpan dan Kirim Ke Kepala Sekolah</button>
+                    </form>
+                </section>
+
+                <section id="jurnalTableSection" class="card table-section">
+                    <h2>Daftar Jurnal Pembelajaran</h2>
+                    <div class="filter-controls">
+                        <label for="filterStartDate">Dari Tanggal:</label>
+                        <input type="date" id="filterStartDate">
+                        <label for="filterEndDate">Sampai Tanggal:</label>
+                        <input type="date" id="filterEndDate">
+                        <button id="applyFilterButton" class="button">Filter</button>
+                        <button id="printPdfButton" class="button primary"><i class="fas fa-file-pdf"></i> Buat & Unduh PDF</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="jurnalTable">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Mata Pelajaran</th>
+                                    <th>Kelas</th>
+                                    <th>Jam Pelajaran</th>
+                                    <th>Guru</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Admin Section -->
+            <section id="adminSection" class="card hidden">
+                <h2>Manajemen Pengguna</h2>
+                <div class="admin-controls">
+                    <button id="addUserButton" class="button primary"><i class="fas fa-user-plus"></i> Tambah Pengguna Baru</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="userTable">
+                        <thead>
+                            <tr>
+                                <th>Nama Pengguna</th>
+                                <th>Kelas</th>
+                                <th>Kata Sandi</th>
+                                <th>Tipe Guru</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Detail Jurnal Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeDetailModalButton">×</span>
+            <h2>Detail Jurnal</h2>
+            <div id="modalContent">
+                </div>
+        </div>
+    </div>
+
+    <!-- User Form Modal (Add/Edit User) -->
+    <div id="userFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeUserFormModalButton">×</span>
+            <h2 id="userFormModalTitle">Tambah Pengguna Baru</h2>
+            <form id="userForm">
+                <input type="hidden" id="originalUsername" value=""> <!-- Untuk menyimpan username asli saat edit -->
+                <div class="form-group">
+                    <label for="userNameInput">Nama Pengguna:</label>
+                    <input type="text" id="userNameInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="userKelasInput">Kelas:</label>
+                    <select id="userKelasInput">
+                        <option value="">Tidak Ada</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="userPasswordInput">Kata Sandi:</label>
+                    <input type="text" id="userPasswordInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="userTypeSelect">Tipe Guru:</label>
+                    <select id="userTypeSelect" required>
+                        <option value="">Pilih Tipe Guru</option>
+                        <option value="Guru Kelas">Guru Kelas</option>
+                        <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="button primary" id="saveUserButton">Simpan Pengguna</button>
+            </form>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Jurnal Pembelajaran SDN 3 Sukahurip oleh heris apriadi.</p>
+            <div class="social-icons">
+                <a href="https://www.youtube.com/@herisheroes" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@herisheroes" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/herisheroes" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Replace with your actual Web App URL from Google Apps Script deployment
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytIvyIv1CAlbHdumQ9JFPjDVbzmhtdYV_JV2Z4KCzybvlyFTn-Mr701PvogthxiUl48Q/exec'; // **URL APPS SCRIPT ANDA**
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginSection = document.getElementById('loginSection');
+            const dashboardSection = document.getElementById('dashboardSection');
+            const loginForm = document.getElementById('loginForm');
+            const usernameSelect = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const logoutButton = document.getElementById('logoutButton');
+            const loggedInUserName = document.getElementById('loggedInUserName');
+            const loggedInUserKelas = document.getElementById('loggedInUserKelas');
+            const loggedInUserType = document.getElementById('loggedInUserType');
+            const jurnalContent = document.getElementById('jurnalContent'); // New: Wrap jurnal sections
+            const jurnalFormSection = document.getElementById('jurnalFormSection');
+            const jurnalForm = document.getElementById('jurnalForm');
+            const tanggalInput = document.getElementById('tanggal');
+            const mataPelajaranSelect = document.getElementById('mataPelajaran');
+            const kelasSelect = document.getElementById('kelas');
+            const jamPelajaranInput = document.getElementById('jamPelajaran');
+            const tujuanPembelajaranInput = document.getElementById('tujuanPembelajaran');
+            const materiInput = document.getElementById('materi');
+            const linkModulInput = document.getElementById('linkModul');
+            const siswaHadirInput = document.getElementById('siswaHadir');
+            const siswaTidakHadirInput = document.getElementById('siswaTidakHadir');
+            const keefektifanSiswaSelect = document.getElementById('keefektifanSiswa');
+            const refleksiGuruInput = document.getElementById('refleksiGuru');
+            const jurnalTableBody = document.querySelector('#jurnalTable tbody');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const filterStartDateInput = document.getElementById('filterStartDate');
+            const filterEndDateInput = document.getElementById('filterEndDate');
+            const applyFilterButton = document.getElementById('applyFilterButton');
+            const detailModal = document.getElementById('detailModal');
+            const modalContentDiv = document.getElementById('modalContent');
+            const closeDetailModalButton = document.getElementById('closeDetailModalButton'); // Changed ID
+            const printPdfButton = document.getElementById('printPdfButton');
+
+            // Admin Elements
+            const showJurnalButton = document.getElementById('showJurnalButton');
+            const showAdminButton = document.getElementById('showAdminButton');
+            const adminSection = document.getElementById('adminSection');
+            const addUserButton = document.getElementById('addUserButton');
+            const userTableBody = document.getElementById('userTableBody');
+            const userFormModal = document.getElementById('userFormModal');
+            const closeUserFormModalButton = document.getElementById('closeUserFormModalButton');
+            const userFormModalTitle = document.getElementById('userFormModalTitle');
+            const userForm = document.getElementById('userForm');
+            const userNameInput = document.getElementById('userNameInput');
+            const userKelasInput = document.getElementById('userKelasInput');
+            const userPasswordInput = document.getElementById('userPasswordInput');
+            const userTypeSelect = document.getElementById('userTypeSelect');
+            const originalUsername = document.getElementById('originalUsername'); // Hidden input for original username
+
+            printPdfButton.innerHTML = '<i class="fas fa-file-pdf"></i> Buat & Unduh PDF';
+
+
+            let currentUser = null; // Stores logged-in user data
+            let allJurnalData = []; // Stores all fetched jurnal data
+            let allUsersData = []; // Stores all fetched user data for admin
+
+            // --- Helper Functions ---
+
+            function showLoading() {
+                loadingOverlay.classList.remove('hidden');
+            }
+
+            function hideLoading() {
+                loadingOverlay.classList.add('hidden');
+            }
+
+            function showSwal(icon, title, text) {
+                Swal.fire({
+                    icon: icon,
+                    title: title,
+                    text: text,
+                    confirmButtonColor: '#4CAF50',
+                    customClass: {
+                        popup: 'swal2-responsive'
+                    }
+                });
+            }
+
+            function formatDate(dateString) {
+                if (!dateString) return '';
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) {
+                    console.warn('Invalid date string:', dateString);
+                    return dateString;
+                }
+                return date.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+
+            function getTodayDateForInput() {
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = (today.getMonth() + 1).toString().padStart(2, '0');
+                const day = today.getDate().toString().padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            // --- Apps Script Communication ---
+
+            async function fetchData(action, data = {}) {
+                showLoading();
+                try {
+                    const response = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            action: action,
+                            data: JSON.stringify(data),
+                            user: JSON.stringify(currentUser) // Kirim data currentUser untuk otorisasi di server
+                        })
+                    });
+                    const result = await response.json();
+                    hideLoading();
+                    return result;
+                } catch (error) {
+                    hideLoading();
+                    console.error('Error fetching data:', error);
+                    showSwal('error', 'Kesalahan!', 'Terjadi kesalahan saat berkomunikasi dengan server. Silakan coba lagi.');
+                    return { success: false, message: 'Network error.' };
+                }
+            }
+
+            // --- Login/Logout Logic ---
+
+            async function loadUsernames() {
+                const result = await fetchData('getUsernames');
+                if (result.success) {
+                    usernameSelect.innerHTML = '<option value="">Pilih Nama Anda</option>';
+                    result.data.forEach(user => {
+                        const option = document.createElement('option');
+                        option.value = user.Nama;
+                        option.textContent = user.Nama;
+                        usernameSelect.appendChild(option);
+                    });
+                } else {
+                    showSwal('error', 'Gagal Memuat Pengguna', result.message);
+                }
+            }
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = usernameSelect.value;
+                const password = passwordInput.value;
+
+                const result = await fetchData('login', { username, password });
+
+                if (result.success) {
+                    currentUser = result.user;
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showDashboard();
+                    showSwal('success', 'Login Berhasil!', `Selamat Datang, ${currentUser.Nama}!`);
+                } else {
+                    showSwal('error', 'Login Gagal!', result.message);
+                    passwordInput.value = '';
+                }
+            });
+
+            logoutButton.addEventListener('click', () => {
+                currentUser = null;
+                sessionStorage.removeItem('currentUser');
+                showLogin();
+                showSwal('info', 'Logout Berhasil!', 'Anda telah keluar dari akun.');
+            });
+
+            function showLogin() {
+                loginSection.classList.remove('hidden');
+                dashboardSection.classList.add('hidden');
+                jurnalContent.classList.add('hidden'); // Hide jurnal content
+                adminSection.classList.add('hidden'); // Hide admin content
+                jurnalForm.reset();
+                passwordInput.value = '';
+                usernameSelect.value = '';
+            }
+
+            async function showDashboard() {
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+
+                loggedInUserName.textContent = currentUser.Nama;
+                loggedInUserKelas.textContent = currentUser.Kelas || '-';
+                loggedInUserType.textContent = currentUser.TipeGuru;
+
+                // Selalu tampilkan Jurnal Section pertama kali login
+                showJurnalSection();
+
+                // Tampilkan tombol admin jika user adalah admin
+                if (currentUser.TipeGuru === 'Admin') {
+                    showAdminButton.classList.remove('hidden');
+                } else {
+                    showAdminButton.classList.add('hidden');
+                }
+
+                tanggalInput.value = getTodayDateForInput();
+            }
+
+            function showJurnalSection() {
+                jurnalContent.classList.remove('hidden');
+                adminSection.classList.add('hidden');
+                // Atur filter tanggal ke hari ini saat beralih ke jurnal
+                const todayForInput = getTodayDateForInput();
+                filterStartDateInput.value = todayForInput;
+                filterEndDateInput.value = todayForInput;
+
+                if (currentUser.TipeGuru === 'Admin') {
+                    jurnalFormSection.classList.add('hidden');
+                    loadAndFilterJurnals('Admin', null, todayForInput, todayForInput);
+                } else {
+                    jurnalFormSection.classList.remove('hidden');
+                    loadAndFilterJurnals('Guru', currentUser.Nama, todayForInput, todayForInput);
+
+                    if (currentUser.TipeGuru === 'Guru Kelas') {
+                        kelasSelect.innerHTML = `<option value="${currentUser.Kelas}">${currentUser.Kelas}</option>`;
+                        kelasSelect.value = currentUser.Kelas;
+                        kelasSelect.disabled = true;
+                    } else {
+                        kelasSelect.innerHTML = `
+                            <option value="">Pilih Kelas</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                        `;
+                        kelasSelect.disabled = false;
+                    }
+                }
+            }
+
+            async function showAdminSection() {
+                jurnalContent.classList.add('hidden');
+                adminSection.classList.remove('hidden');
+                await loadUsers(); // Load users when admin section is shown
+            }
+
+            // Event Listeners for Dashboard Navigation
+            showJurnalButton.addEventListener('click', showJurnalSection);
+            showAdminButton.addEventListener('click', showAdminSection);
+
+
+            // --- Jurnal Form Logic ---
+
+            jurnalForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = {
+                    Tanggal: tanggalInput.value,
+                    MataPelajaran: mataPelajaranSelect.value,
+                    Kelas: kelasSelect.value,
+                    JamPelajaran: jamPelajaranInput.value,
+                    TujuanPembelajaran: tujuanPembelajaranInput.value,
+                    Materi: materiInput.value,
+                    LinkModul: linkModulInput.value,
+                    SiswaHadir: siswaHadirInput.value,
+                    SiswaTidakHadir: siswaTidakHadirInput.value,
+                    KeefektifanSiswa: keefektifanSiswaSelect.value,
+                    RefleksiGuru: refleksiGuruInput.value,
+                    Guru: currentUser.Nama
+                };
+
+                const result = await fetchData('addJurnal', formData);
+
+                if (result.success) {
+                    showSwal('success', 'Berhasil Disimpan!', 'Jurnal pembelajaran berhasil disimpan dan dikirim ke Kepala Sekolah.');
+                    jurnalForm.reset();
+                    tanggalInput.value = getTodayDateForInput();
+
+                    const todayForInput = getTodayDateForInput();
+                    if (currentUser.TipeGuru === 'Admin') {
+                        // Jika admin, tetap di jurnal section setelah simpan, refresh jurnal data
+                        await loadAndFilterJurnals('Admin', null, todayForInput, todayForInput);
+                    } else {
+                        await loadAndFilterJurnals('Guru', currentUser.Nama, todayForInput, todayForInput);
+                        if (currentUser.TipeGuru === 'Guru Kelas') {
+                            kelasSelect.value = currentUser.Kelas;
+                        } else {
+                            kelasSelect.value = '';
+                        }
+                    }
+                } else {
+                    showSwal('error', 'Gagal Menyimpan!', result.message);
+                }
+            });
+
+            // --- Jurnal Table Logic ---
+
+            async function loadAndFilterJurnals(userType, guruName = null, filterStartDate = null, filterEndDate = null) {
+                let result;
+                if (userType === 'Admin') {
+                    result = await fetchData('getAllJurnals');
+                } else {
+                    result = await fetchData('getJurnalsByGuru', { guru: guruName });
+                }
+
+                if (result.success) {
+                    allJurnalData = result.data;
+
+                    let jurnalsToDisplay = allJurnalData;
+
+                    if (filterStartDate || filterEndDate) {
+                        const start = filterStartDate ? new Date(filterStartDate) : null;
+                        if (start) start.setHours(0,0,0,0);
+
+                        const end = filterEndDate ? new Date(filterEndDate) : null;
+                        if (end) end.setHours(0,0,0,0);
+
+                        jurnalsToDisplay = allJurnalData.filter(jurnal => {
+                            const jurnalDate = (jurnal.Tanggal instanceof Date) ? jurnal.Tanggal : new Date(jurnal.Tanggal);
+                            jurnalDate.setHours(0,0,0,0);
+
+                            const matchesStartDate = start ? jurnalDate.getTime() >= start.getTime() : true;
+                            const matchesEndDate = end ? jurnalDate.getTime() <= end.getTime() : true;
+                            return matchesStartDate && matchesEndDate;
+                        });
+                    }
+                    renderJurnalTable(jurnalsToDisplay);
+                } else {
+                    showSwal('error', 'Gagal Memuat Jurnal!', result.message);
+                    jurnalTableBody.innerHTML = '<tr><td colspan="6">Gagal memuat data jurnal.</td></tr>';
+                }
+            }
+
+
+            function renderJurnalTable(jurnalsToDisplay) {
+                jurnalTableBody.innerHTML = '';
+
+                if (jurnalsToDisplay.length === 0) {
+                    jurnalTableBody.innerHTML = '<tr><td colspan="6">Belum ada jurnal yang tersedia untuk tanggal/filter ini.</td></tr>';
+                    return;
+                }
+
+                jurnalsToDisplay.forEach(jurnal => {
+                    const row = jurnalTableBody.insertRow();
+                    row.insertCell(0).textContent = formatDate(jurnal.Tanggal);
+                    row.insertCell(1).textContent = jurnal.MataPelajaran;
+                    row.insertCell(2).textContent = jurnal.Kelas;
+                    row.insertCell(3).textContent = jurnal.JamPelajaran;
+                    row.insertCell(4).textContent = jurnal.Guru;
+
+                    const actionCell = row.insertCell(5);
+                    const detailButton = document.createElement('button');
+                    detailButton.textContent = 'Detail';
+                    detailButton.classList.add('button', 'detail');
+                    detailButton.addEventListener('click', () => showJurnalDetail(jurnal));
+                    actionCell.appendChild(detailButton);
+
+                    if (currentUser.TipeGuru === 'Admin' || currentUser.Nama === jurnal.Guru) {
+                        const deleteButton = document.createElement('button');
+                        deleteButton.textContent = 'Hapus';
+                        deleteButton.classList.add('button', 'delete');
+                        deleteButton.addEventListener('click', () => confirmDeleteJurnal(jurnal.Id));
+                        actionCell.appendChild(deleteButton);
+                    }
+                });
+            }
+
+            applyFilterButton.addEventListener('click', async () => {
+                const startDate = filterStartDateInput.value;
+                const endDate = filterEndDateInput.value;
+                if (currentUser.TipeGuru === 'Admin') {
+                    await loadAndFilterJurnals('Admin', null, startDate, endDate);
+                } else {
+                    await loadAndFilterJurnals('Guru', currentUser.Nama, startDate, endDate);
+                }
+            });
+
+            // --- Detail Jurnal Modal Logic ---
+            function showJurnalDetail(jurnal) {
+                modalContentDiv.innerHTML = `
+                    <p><strong>Tanggal:</strong> ${formatDate(jurnal.Tanggal)}</p>
+                    <p><strong>Mata Pelajaran:</strong> ${jurnal.MataPelajaran}</p>
+                    <p><strong>Kelas:</strong> ${jurnal.Kelas}</p>
+                    <p><strong>Jam Pelajaran:</strong> ${jurnal.JamPelajaran}</p>
+                    <p><strong>Tujuan Pembelajaran:</strong> ${jurnal.TujuanPembelajaran}</p>
+                    <p><strong>Materi:</strong> ${jurnal.Materi}</p>
+                    <p><strong>Link Modul:</strong> ${jurnal.LinkModul ? `<a href="${jurnal.LinkModul}" target="_blank">${jurnal.LinkModul}</a>` : '-'}</p>
+                    <p><strong>Siswa Hadir:</strong> ${jurnal.SiswaHadir}</p>
+                    <p><strong>Siswa Tidak Hadir:</strong> ${jurnal.SiswaTidakHadir}</p>
+                    <p><strong>Keefektifan Siswa:</strong> ${jurnal.KeefektifanSiswa || '-'}</p>
+                    <p><strong>Refleksi Guru:</strong> ${jurnal.RefleksiGuru || '-'}</p>
+                    <p><strong>Guru:</strong> ${jurnal.Guru}</p>
+                    <p><strong>Waktu Kirim:</strong> ${new Date(jurnal.Timestamp).toLocaleString('id-ID')}</p>
+                `;
+                detailModal.style.display = 'block';
+            }
+
+            closeDetailModalButton.addEventListener('click', () => { // Changed event listener
+                detailModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target == detailModal) {
+                    detailModal.style.display = 'none';
+                } else if (event.target == userFormModal) { // Add this for user form modal
+                    userFormModal.style.display = 'none';
+                }
+            });
+
+            // --- Delete Jurnal Logic ---
+            async function confirmDeleteJurnal(jurnalId) {
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: "Data jurnal ini akan dihapus permanen!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then(async (result) => {
+                    if (result.isConfirmed) {
+                        const deleteResult = await fetchData('deleteJurnal', { id: jurnalId });
+                        if (deleteResult.success) {
+                            showSwal('success', 'Dihapus!', 'Jurnal berhasil dihapus.');
+                            const startDate = filterStartDateInput.value;
+                            const endDate = filterEndDateInput.value;
+                            if (currentUser.TipeGuru === 'Admin') {
+                                await loadAndFilterJurnals('Admin', null, startDate, endDate);
+                            } else {
+                                await loadAndFilterJurnals('Guru', currentUser.Nama, startDate, endDate);
+                            }
+                        } else {
+                            showSwal('error', 'Gagal Hapus!', deleteResult.message);
+                        }
+                    }
+                });
+            }
+
+            // --- Print PDF Logic (Revisi untuk Preview & Unduh, dan penyimpanan di Drive) ---
+            printPdfButton.addEventListener('click', async () => {
+                const rows = Array.from(jurnalTableBody.rows);
+                if (rows.length === 0 || rows[0].cells[0].textContent === 'Belum ada jurnal yang tersedia untuk tanggal/filter ini.' || rows[0].cells[0].textContent === 'Gagal memuat data jurnal.') {
+                    showSwal('info', 'Tidak Ada Data!', 'Tidak ada data jurnal untuk dicetak.');
+                    return;
+                }
+
+                const startDate = filterStartDateInput.value;
+                const endDate = filterEndDateInput.value;
+
+                const filteredDataForPdf = allJurnalData.filter(jurnal => {
+                    const jurnalDate = (jurnal.Tanggal instanceof Date) ? jurnal.Tanggal : new Date(jurnal.Tanggal);
+                    jurnalDate.setHours(0,0,0,0);
+
+                    const sDate = startDate ? new Date(startDate) : null;
+                    if (sDate) sDate.setHours(0,0,0,0);
+                    const eDate = endDate ? new Date(endDate) : null;
+                    if (eDate) eDate.setHours(0,0,0,0);
+
+                    const matchesStartDate = sDate ? jurnalDate.getTime() >= sDate.getTime() : true;
+                    const matchesEndDate = eDate ? jurnalDate.getTime() <= eDate.getTime() : true;
+                    return matchesStartDate && matchesEndDate;
+                });
+
+                if (filteredDataForPdf.length === 0) {
+                    showSwal('info', 'Tidak Ada Data!', 'Tidak ada data jurnal untuk dicetak pada rentang tanggal ini.');
+                    return;
+                }
+
+                const result = await fetchData('createPdf', {
+                    jurnals: filteredDataForPdf,
+                    guruName: currentUser.Nama,
+                    userType: currentUser.TipeGuru,
+                    startDate: startDate,
+                    endDate: endDate
+                });
+
+                if (result.success && result.pdfUrl) {
+                    Swal.fire({
+                        title: 'PDF Berhasil Dibuat!',
+                        text: result.message || 'Pilih aksi untuk PDF Anda:',
+                        icon: 'success',
+                        showCancelButton: true, // This will be the "Tutup" button
+                        confirmButtonText: 'Unduh PDF', // This will be the "Unduh PDF" button
+                        cancelButtonText: 'Tutup', // Label for the cancel button
+                        confirmButtonColor: '#4CAF50', // Color for "Unduh PDF"
+                        cancelButtonColor: '#aaa', // Color for "Tutup"
+                        reverseButtons: true, // Swap order if needed, confirm usually on right
+                        customClass: {
+                            confirmButton: 'order-1',
+                            cancelButton: 'order-2',
+                        }
+                    }).then((actionResult) => {
+                        if (actionResult.isConfirmed) { // "Unduh PDF" was clicked
+                            if (result.downloadUrl) {
+                                window.open(result.downloadUrl, '_blank');
+                            } else {
+                                showSwal('error', 'Gagal Unduh!', 'URL unduhan tidak tersedia.');
+                            }
+                        } else if (actionResult.isDismissed && actionResult.dismiss === Swal.DismissReason.cancel) { // "Tutup" was clicked
+                            // Do nothing, modal already closed
+                        }
+                    });
+                } else {
+                    showSwal('error', 'Gagal Membuat PDF!', result.message || 'Terjadi kesalahan saat membuat PDF.');
+                }
+            });
+
+            // --- Admin User Management Logic ---
+
+            async function loadUsers() {
+                const result = await fetchData('getAllUsers');
+                if (result.success) {
+                    allUsersData = result.data;
+                    renderUserTable(allUsersData);
+                } else {
+                    showSwal('error', 'Gagal Memuat Pengguna!', result.message);
+                    userTableBody.innerHTML = '<tr><td colspan="5">Gagal memuat data pengguna.</td></tr>';
+                }
+            }
+
+            function renderUserTable(usersToDisplay) {
+                userTableBody.innerHTML = '';
+                if (usersToDisplay.length === 0) {
+                    userTableBody.innerHTML = '<tr><td colspan="5">Belum ada pengguna.</td></tr>';
+                    return;
+                }
+
+                usersToDisplay.forEach(user => {
+                    const row = userTableBody.insertRow();
+                    row.insertCell(0).textContent = user.Nama;
+                    // Pastikan properti 'Kelas', 'Password', 'TipeGuru' sesuai dengan yang ada di objek 'user'
+                    // yang dihasilkan oleh Apps Script (berdasarkan header sheet)
+                    row.insertCell(1).textContent = user.Kelas || '-'; 
+                    row.insertCell(2).textContent = user.Password; // Tampilkan password untuk admin
+                    row.insertCell(3).textContent = user.TipeGuru;
+
+                    const actionCell = row.insertCell(4);
+                    const editButton = document.createElement('button');
+                    editButton.textContent = 'Edit';
+                    editButton.classList.add('button', 'edit');
+                    editButton.addEventListener('click', () => showUserFormModal('edit', user));
+                    actionCell.appendChild(editButton);
+
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Hapus';
+                    deleteButton.classList.add('button', 'delete');
+                    deleteButton.addEventListener('click', () => confirmDeleteUser(user.Nama));
+                    actionCell.appendChild(deleteButton);
+                });
+            }
+
+            addUserButton.addEventListener('click', () => showUserFormModal('add'));
+
+            function showUserFormModal(mode, user = {}) {
+                userForm.reset();
+                originalUsername.value = ''; // Reset hidden field
+
+                if (mode === 'add') {
+                    userFormModalTitle.textContent = 'Tambah Pengguna Baru';
+                    userNameInput.disabled = false; // Username bisa diisi saat tambah baru
+                    userKelasInput.value = '';
+                    userTypeSelect.value = '';
+                } else if (mode === 'edit') {
+                    userFormModalTitle.textContent = 'Edit Pengguna';
+                    userNameInput.value = user.Nama || '';
+                    userNameInput.disabled = true; // Username tidak bisa diubah saat edit
+                    originalUsername.value = user.Nama || ''; // Simpan username asli
+                    userKelasInput.value = user.Kelas || '';
+                    userPasswordInput.value = user.Password || '';
+                    userTypeSelect.value = user.TipeGuru || '';
+                }
+                userFormModal.style.display = 'block';
+            }
+
+            closeUserFormModalButton.addEventListener('click', () => {
+                userFormModal.style.display = 'none';
+            });
+
+            userForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const userData = {
+                    Nama: userNameInput.value,
+                    Kelas: userKelasInput.value,
+                    Password: userPasswordInput.value,
+                    TipeGuru: userTypeSelect.value
+                };
+
+                let result;
+                if (originalUsername.value) { // Jika originalUsername ada, berarti mode edit
+                    result = await fetchData('updateUser', { userData: userData, originalUsername: originalUsername.value });
+                } else { // Mode tambah baru
+                    result = await fetchData('addUser', { userData: userData });
+                }
+
+                if (result.success) {
+                    showSwal('success', 'Berhasil!', result.message);
+                    userFormModal.style.display = 'none';
+                    await loadUsers(); // Refresh tabel pengguna
+                } else {
+                    showSwal('error', 'Gagal!', result.message);
+                }
+            });
+
+            async function confirmDeleteUser(username) {
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: `Pengguna "${username}" akan dihapus permanen!`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then(async (result) => {
+                    if (result.isConfirmed) {
+                        const deleteResult = await fetchData('deleteUser', { username: username });
+                        if (deleteResult.success) {
+                            showSwal('success', 'Dihapus!', 'Pengguna berhasil dihapus.');
+                            await loadUsers(); // Refresh tabel pengguna
+                        } else {
+                            showSwal('error', 'Gagal Hapus!', deleteResult.message);
+                        }
+                    }
+                });
+            }
+
+
+            // --- Initial Load ---
+            async function init() {
+                await loadUsernames();
+                const storedUser = sessionStorage.getItem('currentUser');
+                if (storedUser) {
+                    currentUser = JSON.parse(storedUser);
+                    await showDashboard();
+                } else {
+                    showLogin();
+                }
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
